@@ -35,3 +35,18 @@ with a lightweight layered architecture
 
 setting up data layer as a simple json file
 
+13:00
+
+Building plan for 1st feature
+
+13:30
+
+Letting AI implement 1st feature
+- by following validated plan
+- with instructions from the architecture document
+
+Testing and reviewing implementation
+Reviewing models and architecture to better reflect the 3 layers architecture.
+Keeping interfaces (protocols) in their own well defined file.
+Keeping each model inside their layer in their own file
+

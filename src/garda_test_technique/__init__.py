@@ -1,2 +1,4 @@
 def main() -> None:
-    print("Hello from garda-test-technique!")
+    import uvicorn
+
+    uvicorn.run("garda_test_technique.main:app")
