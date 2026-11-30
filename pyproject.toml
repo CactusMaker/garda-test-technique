@@ -7,7 +7,12 @@ authors = [
     { name = "Simon Gagnon", email = "gagnonsimon@hotmail.com" }
 ]
 requires-python = ">=3.15"
-dependencies = []
+dependencies = [
+    "alembic>=1.20.1",
+    "fastapi[standard]>=0.165.0",
+    "pydantic-settings>=2.16.3",
+    "sqlalchemy>=2.1.9",
+]
 
 [project.scripts]
 garda-test-technique = "garda_test_technique:main"
@@ -16,3 +21,14 @@ dev = "garda_test_technique:main"
 [build-system]
 requires = ["uv_build>=0.13.10,<0.14.0"]
 build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pyright>=1.1.414",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pyright]
+typeCheckingMode = "strict"  # type checking

@@ -6,17 +6,32 @@ Keeping track of my work and time.
 
 Creating git repo
 
-Comparing .NET to Python
+Learning: Comparing .NET to Python
 - might as well start training with Python
 - GPT recommends FastAPI, SQLAlchemy
-
-Reading on Python venv and basic setup
+- Python venv and basic setup
 - Use uv
 - pyproject.toml = package.json
 
 Creating project
 - 'uv init'
 - Set 'uv run dev' run the "Hello World"
+- gitignore
 
 11:00
+
+Dependencies:
+uv add "fastapi[standard]"
+uv add sqlalchemy alembic pydantic-settings
+uv add --dev pytest httpx ruff pyright
+
+Learning: Studying python architecture best practices
+
+11:15 Break
+12:45 Resume
+
+Definig ARCHITECTURE.md
+with a lightweight layered architecture
+
+setting up data layer as a simple json file
 
