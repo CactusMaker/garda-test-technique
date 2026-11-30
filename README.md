@@ -1,11 +1,12 @@
 # garda-test-technique
 
-## Run Feature 001
+- `uv sync` to install dependencies.
+- `uv run dev` to start the API locally.
+- The API reads and validates `data/data.json` once per request.
+- Open `http://127.0.0.1:8000/docs` to try the endpoints in your browser.
+- `uv run pytest` to run tests.
 
-From the repository root, run `uv run garda-test-technique`. The API loads
-`data/data.json` at startup. Try `GET /api/shifts/shf_2/available-agents`
-at `http://127.0.0.1:8000` or open `http://127.0.0.1:8000/docs` to
-try the endpoint in your browser.
-
-Qualification expiry dates are inclusive and compared with the UTC date
-on which the shift starts. Run the tests with `uv run pytest`.
+## No horizontal scaling for now.
+Run a single API process with no concurrent external file writers. A shared
+lock protects booking checks and saving within that process; it does not
+coordinate multiple processes.

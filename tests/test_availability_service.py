@@ -1,4 +1,6 @@
 from asyncio import run
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
 from datetime import UTC, date, datetime
 
 import pytest
@@ -8,7 +10,9 @@ from garda_test_technique.repositories.models.agent import Agent
 from garda_test_technique.repositories.models.assigned_shift_window import (
     AssignedShiftWindow,
 )
+from garda_test_technique.repositories.models.assignment import Assignment
 from garda_test_technique.repositories.models.qualification import Qualification
+from garda_test_technique.repositories.models.scheduling_data import SchedulingData
 from garda_test_technique.repositories.models.shift import Shift
 from garda_test_technique.services.availability import AvailabilityService
 
@@ -21,14 +25,33 @@ class StubRepository:
         self.agents = agents
         self.windows = windows
 
-    async def get_shift(self, shift_id: str) -> Shift | None:
-        return self.shift if shift_id == self.shift.id else None
+    async def load_snapshot(self) -> SchedulingData:
+        shifts = [self.shift]
+        assignments: list[Assignment] = []
+        for index, window in enumerate(self.windows):
+            shift_id = f"booked_{index}"
+            shifts.append(
+                Shift(
+                    id=shift_id,
+                    site="Site",
+                    start=window.start,
+                    end=window.end,
+                    headcount=1,
+                )
+            )
+            assignments.append(
+                Assignment(id=f"asg_{index}", shiftId=shift_id, agentId=window.agent_id)
+            )
+        return SchedulingData(
+            agents=self.agents, shifts=shifts, assignments=assignments
+        )
 
-    async def list_agents(self) -> list[Agent]:
-        return self.agents
+    @asynccontextmanager
+    async def booking(self) -> AsyncGenerator[SchedulingData]:
+        yield await self.load_snapshot()
 
-    async def list_assigned_shift_windows(self) -> list[AssignedShiftWindow]:
-        return self.windows
+    async def save(self, data: SchedulingData) -> None:
+        raise NotImplementedError
 
 
 def test_all_required_qualifications_must_be_current_on_start_date() -> None:
