@@ -1,0 +1,22 @@
+GARDA TEST LOGS
+Keeping track of my work and time.
+---
+
+10:30
+
+Creating git repo
+
+Comparing .NET to Python
+- might as well start training with Python
+- GPT recommends FastAPI, SQLAlchemy
+
+Reading on Python venv and basic setup
+- Use uv
+- pyproject.toml = package.json
+
+Creating project
+- 'uv init'
+- Set 'uv run dev' run the "Hello World"
+
+11:00
+
