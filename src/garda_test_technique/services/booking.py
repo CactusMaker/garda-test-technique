@@ -1,3 +1,5 @@
+from sqlalchemy.ext.asyncio import AsyncSession
+
 from ..domain.booking import (
     AgentUnavailableError,
     BookedAssignment,
@@ -10,13 +12,21 @@ from .availability import AvailabilityService
 
 
 class BookingService:
-    def __init__(self, repository: SchedulingRepository) -> None:
+    def __init__(
+        self, repository: SchedulingRepository, session: AsyncSession | None = None
+    ) -> None:
         self._repository = repository
         self._availability = AvailabilityService(repository)
+        self._session = session
 
     async def book(self, shift_id: str, agent_id: str) -> BookedAssignment:
+        if self._session is None:
+            return await self._book(shift_id, agent_id)
+        async with self._session.begin():
+            return await self._book(shift_id, agent_id)
+
+    async def _book(self, shift_id: str, agent_id: str) -> BookedAssignment:
         async with self._repository.booking() as data:
-            
             # Find shift
             shift = next((shift for shift in data.shifts if shift.id == shift_id), None)
 

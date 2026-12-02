@@ -5,7 +5,7 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from .models.scheduling_data import SchedulingData
+from ..models.scheduling_data import SchedulingData
 
 
 class JsonSchedulingRepository:
@@ -14,7 +14,7 @@ class JsonSchedulingRepository:
         self._lock = asyncio.Lock()
 
     def _load(self) -> SchedulingData:
-        
+
         # Load json file
         data = SchedulingData.model_validate_json(self._path.read_bytes())
 
@@ -43,7 +43,7 @@ class JsonSchedulingRepository:
                     f"Assignment {assignment.id} references unknown agent "
                     f"{assignment.agent_id}"
                 )
-            
+
         return data
 
     async def load_snapshot(self) -> SchedulingData:

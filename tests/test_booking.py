@@ -9,7 +9,7 @@ from fastapi.testclient import TestClient
 from httpx import ASGITransport, AsyncClient
 
 from garda_test_technique.main import create_app
-from garda_test_technique.repositories.json_scheduling import JsonSchedulingRepository
+from garda_test_technique.repositories.json.scheduling import JsonSchedulingRepository
 from garda_test_technique.repositories.models.assignment import Assignment
 from garda_test_technique.repositories.models.scheduling_data import SchedulingData
 from garda_test_technique.services.booking import BookingService

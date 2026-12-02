@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pytest
 
-from garda_test_technique.repositories.json_scheduling import JsonSchedulingRepository
+from garda_test_technique.repositories.json.scheduling import JsonSchedulingRepository
 from garda_test_technique.repositories.models.agent import Agent
 from garda_test_technique.repositories.models.assignment import Assignment
 from garda_test_technique.repositories.models.scheduling_data import SchedulingData
